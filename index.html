@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chat App</title>
+    <style>
+      .chat-container {
+        width: 320px;
+        margin: auto;
+        border: 1px solid #ccc;
+        padding: 10px;
+        font-family: Arial;
+      }
+
+      #chat-box {
+        height: 300px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        margin: 10px 0;
+        padding: 10px;
+      }
+
+      .message {
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        max-width: 70%;
+      }
+
+      .left {
+        background: #eee;
+      }
+      .right {
+        background: #c7f0ff;
+        margin-left: auto;
+        text-align: right;
+      }
+
+      .input-area {
+        display: flex;
+      }
+      input {
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="chat-container">
+      <select id="user">
+        <option>User A</option>
+        <option>User B</option>
+      </select>
+
+      <div id="chat"></div>
+
+      <div class="input-area">
+        <input id="input" placeholder="Type a message..." />
+        <button onclick="send()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      let user = "User A";
+      let msgs = [];
+
+      document.getElementById("user").onchange = function () {
+        user = this.value;
+        render();
+      };
+
+      function send() {
+        let text = document.getElementById("input").value.trim();
+        if (!text) return;
+
+        msgs.push({ text, sender: user });
+        document.getElementById("input").value = "";
+
+        render();
+      }
+
+      function render() {
+        let chat = document.getElementById("chat");
+        chat.innerHTML = msgs
+          .map(
+            (
+              m,
+            ) => `<div class="message ${m.sender === user ? "right" : "left"}">
+      ${m.sender}: ${m.text}
+    </div>`,
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>
